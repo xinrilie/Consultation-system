@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -55,12 +55,13 @@ export function ConsultationForm({
 }) {
   const router = useRouter();
   const [formError, setFormError] = useState<string | null>(null);
-  const [minDate, setMinDate] = useState<string>();
-
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
   // Compute the date after mount so prerendering never reads the clock.
-  useEffect(() => {
-    setMinDate(todayString());
-  }, []);
+  const minDate = mounted ? todayString() : undefined;
 
   const {
     register,

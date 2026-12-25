@@ -1,0 +1,4 @@
+# Override linguist detection
+*.php linguist-vendored
+*.ts linguist-language=TypeScript
+*.tsx linguist-language=TypeScript
