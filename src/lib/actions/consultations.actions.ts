@@ -27,23 +27,6 @@ export async function createConsultationAction(
   const data = parsed.data;
   const supabase = await createClient();
 
-  // Block a second active request to the same faculty member on the same day.
-  const { data: existing } = await supabase
-    .from("consultations")
-    .select("id")
-    .eq("student_id", profile.id)
-    .eq("faculty_id", data.facultyId)
-    .eq("consultation_date", data.consultationDate)
-    .in("status", ["pending", "approved"])
-    .limit(1);
-
-  if (existing && existing.length > 0) {
-    return {
-      status: "error",
-      message: "You already have an active consultation with this faculty member on that date.",
-    };
-  }
-
   const { error } = await supabase.from("consultations").insert({
     student_id: profile.id,
     faculty_id: data.facultyId,
@@ -54,6 +37,15 @@ export async function createConsultationAction(
   });
 
   if (error) {
+    // Partial unique index idx_consultations_active_booking blocks a second
+    // active request to the same faculty member on the same day, even if
+    // two submits race past the form.
+    if (error.code === "23505") {
+      return {
+        status: "error",
+        message: "You already have an active consultation with this faculty member on that date.",
+      };
+    }
     return { status: "error", message: error.message };
   }
 

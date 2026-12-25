@@ -20,7 +20,7 @@ faculty members with a NIP/NIDN and a specialization.
 1. Create a project at https://supabase.com (region: Southeast Asia / Singapore).
 2. Open SQL Editor and run the full contents of `supabase/schema.sql`.
 3. Copy credentials from Project Settings, then API:
-   project URL, anon key, and service role key.
+   project URL and anon key.
 
 ### 2. Configure environment
 
@@ -33,7 +33,6 @@ Fill `.env.local`:
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-public-key
-SUPABASE_SERVICE_ROLE_KEY=your-service-role-secret
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
 
@@ -65,7 +64,7 @@ Open http://localhost:3000.
 
 1. Push this folder to a GitHub repository.
 2. Import the repository in Vercel.
-3. Add the four environment variables from `.env.local`. Change
+3. Add the three environment variables from `.env.local`. Change
    `NEXT_PUBLIC_APP_URL` to the production URL.
 4. In Supabase Dashboard, Authentication, URL Configuration, add the Vercel
    domain to the redirect URL allow list:

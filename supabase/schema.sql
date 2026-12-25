@@ -49,6 +49,11 @@ create index idx_consultations_student on public.consultations (student_id);
 create index idx_consultations_faculty on public.consultations (faculty_id);
 create index idx_consultations_status on public.consultations (status);
 create index idx_consultations_date on public.consultations (consultation_date desc);
+-- One active request per student/faculty/day. Check-then-insert in the app
+-- can race; this index makes the database the source of truth.
+create unique index idx_consultations_active_booking
+  on public.consultations (student_id, faculty_id, consultation_date)
+  where status in ('pending', 'approved');
 
 -- ============================================================
 -- notifications
