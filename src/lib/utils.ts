@@ -1,5 +1,5 @@
 export { cn } from "cn";
-import { format, formatDistanceToNow } from "date-fns";
+import { format } from "date-fns";
 
 export function formatDate(date: string | Date): string {
   return format(new Date(date), "d MMM yyyy");
@@ -9,9 +9,6 @@ export function formatDateTime(date: string | Date): string {
   return format(new Date(date), "d MMM yyyy, HH:mm");
 }
 
-export function formatRelativeTime(date: string | Date): string {
-  return formatDistanceToNow(new Date(date), { addSuffix: true });
-}
 
 export function formatTime(time: string | null): string {
   if (!time) return "-";

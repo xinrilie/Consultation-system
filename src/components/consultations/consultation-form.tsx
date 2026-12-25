@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -55,6 +55,12 @@ export function ConsultationForm({
 }) {
   const router = useRouter();
   const [formError, setFormError] = useState<string | null>(null);
+  const [minDate, setMinDate] = useState<string>();
+
+  // Compute the date after mount so prerendering never reads the clock.
+  useEffect(() => {
+    setMinDate(todayString());
+  }, []);
 
   const {
     register,
@@ -140,7 +146,7 @@ export function ConsultationForm({
           <Input
             id="consultationDate"
             type="date"
-            min={todayString()}
+            min={minDate}
             className="h-11"
             aria-invalid={!!errors.consultationDate}
             {...register("consultationDate")}

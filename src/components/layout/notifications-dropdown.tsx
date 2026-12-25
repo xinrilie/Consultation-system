@@ -15,7 +15,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { createClient } from "@/lib/supabase/client";
-import { formatRelativeTime } from "@/lib/utils";
+import { formatDateTime } from "@/lib/utils";
 import { ROUTES } from "@/lib/constants";
 import type { Notification } from "@/types";
 
@@ -128,7 +128,7 @@ export function NotificationsDropdown({ userId }: { userId: string }) {
                   <p className="font-medium">{item.title}</p>
                   <p className="text-muted-foreground">{item.message}</p>
                   <p className="text-xs text-muted-foreground">
-                    {formatRelativeTime(item.created_at)}
+                    {formatDateTime(item.created_at)}
                   </p>
                 </>
               );

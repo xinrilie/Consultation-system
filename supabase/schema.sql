@@ -365,3 +365,19 @@ create policy "notifications update own" on public.notifications
 -- Realtime: stream notifications to the browser
 -- ============================================================
 alter publication supabase_realtime add table public.notifications;
+
+-- ============================================================
+-- Grants for Data API roles
+-- (required when "Grant API access to new tables automatically" is off)
+-- ============================================================
+grant usage on schema public to anon, authenticated, service_role;
+
+grant select, insert, update, delete on public.profiles to authenticated;
+grant select, insert, update, delete on public.consultations to authenticated;
+grant select, insert, update, delete on public.notifications to authenticated;
+
+grant all on public.profiles to service_role;
+grant all on public.consultations to service_role;
+grant all on public.notifications to service_role;
+
+grant execute on function public.get_user_role(uuid) to authenticated, service_role;
